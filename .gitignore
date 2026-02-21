@@ -32,3 +32,4 @@ project.private.config.json
 
 # Cache
 .cache/
+node_modules

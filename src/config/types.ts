@@ -35,6 +35,8 @@ export interface ClickableConfigItem extends BaseConfigItem {
 export interface HeaderActionConfig extends ClickableConfigItem {
   /** 图标（emoji或图片） */
   icon: string;
+  /** 文字标签 */
+  text?: string;
   /** 徽章数量 */
   badge?: number;
   /** 徽章最大显示数量 */

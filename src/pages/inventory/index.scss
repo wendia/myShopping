@@ -100,4 +100,133 @@
   &__emoji-text {
     font-size: 36px;
   }
+
+  // Import modal styles
+  &__import-preview {
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__import-info {
+    padding: $spacing-md;
+    background: $bg-secondary;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-md;
+  }
+
+  &__import-count {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+    display: block;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__import-hint {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+
+  &__import-list {
+    flex: 1;
+    max-height: 400px;
+    border: 1px solid $border-color-light;
+    border-radius: $radius-md;
+  }
+
+  &__import-header {
+    display: flex;
+    background: $bg-secondary;
+    padding: $spacing-md;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  &__import-row {
+    display: flex;
+    padding: $spacing-md;
+    border-bottom: 1px solid $border-color-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__import-cell {
+    flex: 1;
+    font-size: $font-size-sm;
+    color: $text-primary;
+    text-align: center;
+
+    &--name {
+      flex: 2;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__import-result {
+    padding: $spacing-md;
+  }
+
+  &__result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding: $spacing-xl 0;
+  }
+
+  &__result-stat {
+    text-align: center;
+
+    &--success {
+      .inventory-page__result-number {
+        color: $success-color;
+      }
+    }
+
+    &--failed {
+      .inventory-page__result-number {
+        color: $danger-color;
+      }
+    }
+  }
+
+  &__result-number {
+    font-size: 56px;
+    font-weight: 700;
+    display: block;
+  }
+
+  &__result-label {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin-top: $spacing-xs;
+  }
+
+  &__result-errors {
+    background: rgba($danger-color, 0.1);
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-top: $spacing-md;
+  }
+
+  &__result-errors-title {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $danger-color;
+    display: block;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__result-error {
+    font-size: $font-size-xs;
+    color: $text-secondary;
+    display: block;
+    padding: $spacing-xs 0;
+  }
 }

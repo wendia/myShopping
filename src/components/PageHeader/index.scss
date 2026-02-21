@@ -58,11 +58,12 @@
 
   &__action {
     position: relative;
-    width: 72px;
-    height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
     background: $primary-color-light;
-    border-radius: 50%;
-    @include flex-center;
+    border-radius: $radius-full;
     flex-shrink: 0;
     cursor: pointer;
     transition: all $transition-base;
@@ -74,7 +75,13 @@
   }
 
   &__action-icon {
-    font-size: 36px;
+    font-size: 32px;
+  }
+
+  &__action-text {
+    font-size: $font-size-sm;
+    color: $primary-color;
+    font-weight: $font-weight-medium;
   }
 
   &__action-badge {

@@ -1,4 +1,4 @@
-import { View, Text, Input } from '@tarojs/components';
+import { View, Text, Input, ScrollView } from '@tarojs/components';
 import { FC, useEffect, useState, useCallback } from 'react';
 import Taro from '@tarojs/taro';
 import { useProductStore } from '../../store/useProductStore';
@@ -13,8 +13,10 @@ import {
   TabBar as NavBar,
 } from '../../components';
 import { STATUS_FILTER_OPTIONS } from '../../config';
-import { Product, ProductCreateInput } from '../../models/types';
+import { Product, ProductCreateInput, ExcelProductRow, ImportResult } from '../../models/types';
 import { showSuccess, showError, showConfirm } from '../../utils/request';
+import { selectAndParseExcel, validateProductRow } from '../../utils/xlsx';
+import { productService } from '../../services/productService';
 import './index.scss';
 
 interface ProductFormData {
@@ -55,6 +57,12 @@ const InventoryPage: FC = () => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState<ProductFormData>(initialFormData);
+
+  // Excel import states
+  const [showImportModal, setShowImportModal] = useState(false);
+  const [importData, setImportData] = useState<ExcelProductRow[]>([]);
+  const [importing, setImporting] = useState(false);
+  const [importResult, setImportResult] = useState<ImportResult | null>(null);
 
   // Emoji options
   const emojiOptions = ['📦', '👕', '👟', '🍔', '🥤', '📱', '💄', '🎒', '📚', '🎁', '🧸', '🎪'];
@@ -183,6 +191,74 @@ const InventoryPage: FC = () => {
     setEditingProduct(null);
   };
 
+  // Excel import handlers
+  const handleSelectExcel = async () => {
+    try {
+      Taro.showLoading({ title: '解析中...' });
+      const data = await selectAndParseExcel();
+      Taro.hideLoading();
+
+      if (data.length === 0) {
+        showError('文件为空或格式不正确');
+        return;
+      }
+
+      setImportData(data);
+      setImportResult(null);
+      setShowImportModal(true);
+    } catch (error: any) {
+      Taro.hideLoading();
+      showError(error.message || '选择文件失败');
+    }
+  };
+
+  const handleConfirmImport = async () => {
+    if (!user || importData.length === 0) return;
+
+    // Validate all rows
+    const errors: string[] = [];
+    importData.forEach((row, index) => {
+      const validation = validateProductRow(row);
+      if (!validation.valid) {
+        errors.push(`第 ${index + 1} 行: ${validation.error}`);
+      }
+    });
+
+    if (errors.length > 0) {
+      setImportResult({
+        success: 0,
+        failed: errors.length,
+        errors: errors.slice(0, 10), // Show first 10 errors
+      });
+      return;
+    }
+
+    setImporting(true);
+    try {
+      const result = await productService.importFromExcel(
+        importData,
+        user._id,
+        user.nickname
+      );
+      setImportResult(result);
+
+      if (result.success > 0) {
+        showSuccess(`成功导入 ${result.success} 个商品`);
+        loadProducts();
+      }
+    } catch (error: any) {
+      showError(error.message || '导入失败');
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const handleCloseImportModal = () => {
+    setShowImportModal(false);
+    setImportData([]);
+    setImportResult(null);
+  };
+
   return (
     <View className="inventory-page">
       {/* Header */}
@@ -193,6 +269,14 @@ const InventoryPage: FC = () => {
         searchValue={keyword}
         onSearchSubmit={handleSearch}
         onSearchChange={setKeyword}
+        rightActions={[
+          {
+            key: 'import',
+            icon: '📊',
+            text: '导入',
+            onClick: handleSelectExcel,
+          },
+        ]}
       />
 
       {/* Status filter */}
@@ -320,6 +404,67 @@ const InventoryPage: FC = () => {
             onInput={(e) => handleFormChange('tags', e.detail.value)}
           />
         </View>
+      </Modal>
+
+      {/* Excel Import Modal */}
+      <Modal
+        title="批量导入商品"
+        visible={showImportModal}
+        onClose={handleCloseImportModal}
+        footer={
+          importResult
+            ? [{ key: 'close', text: '关闭', variant: 'primary', onClick: handleCloseImportModal }]
+            : [
+                { key: 'cancel', text: '取消', variant: 'default', onClick: handleCloseImportModal },
+                { key: 'confirm', text: importing ? '导入中...' : '确认导入', variant: 'primary', onClick: handleConfirmImport },
+              ]
+        }
+      >
+        {importResult ? (
+          <View className="inventory-page__import-result">
+            <View className="inventory-page__result-stats">
+              <View className="inventory-page__result-stat inventory-page__result-stat--success">
+                <Text className="inventory-page__result-number">{importResult.success}</Text>
+                <Text className="inventory-page__result-label">成功</Text>
+              </View>
+              <View className="inventory-page__result-stat inventory-page__result-stat--failed">
+                <Text className="inventory-page__result-number">{importResult.failed}</Text>
+                <Text className="inventory-page__result-label">失败</Text>
+              </View>
+            </View>
+            {importResult.errors.length > 0 && (
+              <View className="inventory-page__result-errors">
+                <Text className="inventory-page__result-errors-title">错误信息：</Text>
+                {importResult.errors.map((error, index) => (
+                  <Text key={index} className="inventory-page__result-error">{error}</Text>
+                ))}
+              </View>
+            )}
+          </View>
+        ) : (
+          <View className="inventory-page__import-preview">
+            <View className="inventory-page__import-info">
+              <Text className="inventory-page__import-count">共 {importData.length} 条商品数据</Text>
+              <Text className="inventory-page__import-hint">请确认数据无误后点击导入</Text>
+            </View>
+            <ScrollView scrollY={true} className="inventory-page__import-list">
+              <View className="inventory-page__import-header">
+                <Text className="inventory-page__import-cell">图标</Text>
+                <Text className="inventory-page__import-cell--name">商品名称</Text>
+                <Text className="inventory-page__import-cell">价格</Text>
+                <Text className="inventory-page__import-cell">库存</Text>
+              </View>
+              {importData.map((item, index) => (
+                <View key={index} className="inventory-page__import-row">
+                  <Text className="inventory-page__import-cell">{item.emoji || '📦'}</Text>
+                  <Text className="inventory-page__import-cell--name">{item.name}</Text>
+                  <Text className="inventory-page__import-cell">¥{item.price}</Text>
+                  <Text className="inventory-page__import-cell">{item.stock}</Text>
+                </View>
+              ))}
+            </ScrollView>
+          </View>
+        )}
       </Modal>
 
       {/* Navigation Bar */}

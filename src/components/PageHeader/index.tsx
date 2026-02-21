@@ -78,6 +78,7 @@ const PageHeader: FC<PageHeaderProps> = ({
                 onClick={() => handleActionClick(action)}
               >
                 <Text className="page-header__action-icon">{action.icon}</Text>
+                {action.text && <Text className="page-header__action-text">{action.text}</Text>}
                 {action.badge !== undefined && action.badge > 0 && (
                   <View className="page-header__action-badge">
                     <Text className="page-header__action-badge-text">
@@ -110,6 +111,7 @@ const PageHeader: FC<PageHeaderProps> = ({
                     onClick={() => handleActionClick(action)}
                   >
                     <Text className="page-header__action-icon">{action.icon}</Text>
+                    {action.text && <Text className="page-header__action-text">{action.text}</Text>}
                     {action.badge !== undefined && action.badge > 0 && (
                       <View className="page-header__action-badge">
                         <Text className="page-header__action-badge-text">
