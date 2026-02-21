@@ -1,0 +1,208 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.index-page {
+  min-height: 100vh;
+  background: $bg-primary;
+  padding: $spacing-xl;
+  padding-bottom: 200px;
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-xl;
+    padding-top: $spacing-md;
+  }
+
+  &__welcome {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__greeting {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__subtext {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+
+  &__avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: $gradient-primary;
+    @include flex-center;
+    box-shadow: 0 8px 24px rgba($primary-color, 0.3);
+  }
+
+  &__avatar-emoji {
+    font-size: 48px;
+  }
+
+  &__shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-sm;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__shortcut {
+    @include flex-col-center;
+    padding: $spacing-lg $spacing-md !important;
+    position: relative;
+  }
+
+  &__shortcut-icon {
+    font-size: 40px;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__shortcut-text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    @include badge-danger;
+  }
+
+  &__stats {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__stat-row {
+    display: flex;
+    gap: $spacing-md;
+  }
+
+  &__section {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__section-header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+  }
+
+  &__section-title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+  }
+
+  &__top-products {
+    padding: $spacing-md $spacing-lg !important;
+  }
+
+  &__top-product {
+    @include flex-between;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid $border-color-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__top-rank {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $gradient-primary;
+    @include flex-center;
+    margin-right: $spacing-md;
+  }
+
+  &__top-rank-text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $text-white;
+  }
+
+  &__top-emoji {
+    font-size: 40px;
+    margin-right: $spacing-md;
+  }
+
+  &__top-info {
+    flex: 1;
+  }
+
+  &__top-name {
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  &__top-sales {
+    font-size: $font-size-xs;
+    color: $text-secondary;
+  }
+
+  &__top-amount {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $primary-color;
+  }
+
+  &__cloud-notice {
+    margin-bottom: $spacing-lg;
+    background: rgba($warning-color, 0.1) !important;
+    border-color: rgba($warning-color, 0.3) !important;
+  }
+
+  &__cloud-notice-title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $warning-color;
+    display: block;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__cloud-notice-text {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+
+  &__guide {
+    padding: $spacing-lg !important;
+  }
+
+  &__guide-item {
+    @include flex-center;
+    padding: $spacing-sm 0;
+    border-bottom: 1px solid $border-color-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__guide-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $primary-color;
+    color: $text-white;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    @include flex-center;
+    margin-right: $spacing-md;
+  }
+
+  &__guide-text {
+    font-size: $font-size-sm;
+    color: $text-primary;
+    flex: 1;
+  }
+}

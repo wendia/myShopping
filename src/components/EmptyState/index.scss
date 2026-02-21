@@ -1,0 +1,39 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.empty-state {
+  @include flex-col-center;
+  padding: 100px 40px;
+  color: $text-tertiary;
+
+  &__icon {
+    font-size: 100px;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    color: $text-tertiary;
+    margin-bottom: 8px;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $text-tertiary;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  &__action {
+    @include button-primary;
+    padding: $spacing-md $spacing-xl;
+    border-radius: $radius-lg;
+  }
+
+  &__action-text {
+    font-size: $font-size-base;
+    color: $text-white;
+    font-weight: $font-weight-semibold;
+  }
+}

@@ -1,0 +1,242 @@
+// Reusable Mixins
+// 可复用的混入
+
+@use 'variables' as *;
+
+// ==================== Layout ====================
+
+/// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Flex between
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/// Flex column center
+@mixin flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// ==================== Glass Effect ====================
+
+/// Glass morphism effect
+@mixin glass-effect {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border: 1px solid $glass-border;
+}
+
+/// Glass card
+@mixin glass-card {
+  @include glass-effect;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+// ==================== Page Layout ====================
+
+/// Page base styles
+@mixin page-base {
+  min-height: 100vh;
+  background: $bg-primary;
+}
+
+/// Safe area bottom padding
+@mixin safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// ==================== State Components ====================
+
+/// Loading state
+@mixin loading-state {
+  @include flex-center;
+  padding: 80px 0;
+}
+
+/// Empty state
+@mixin empty-state {
+  @include flex-col-center;
+  padding: 100px 40px;
+}
+
+// ==================== Buttons ====================
+
+/// Button base
+@mixin button-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg $spacing-xl;
+  border-radius: $radius-lg;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
+}
+
+/// Primary button
+@mixin button-primary {
+  @include button-base;
+  background: $primary-color;
+  color: $text-white;
+}
+
+/// Secondary button
+@mixin button-secondary {
+  @include button-base;
+  background: $primary-color-light;
+  color: $primary-color;
+}
+
+/// Danger button
+@mixin button-danger {
+  @include button-base;
+  background: $danger-color;
+  color: $text-white;
+}
+
+// ==================== Text ====================
+
+/// Text ellipsis
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Multi-line ellipsis
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ==================== Badges ====================
+
+/// Badge base
+@mixin badge-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+/// Badge primary
+@mixin badge-primary {
+  @include badge-base;
+  background: $primary-color;
+  color: $text-white;
+}
+
+/// Badge danger (for notifications)
+@mixin badge-danger {
+  @include badge-base;
+  background: $danger-color;
+  color: $text-white;
+}
+
+// ==================== Inputs ====================
+
+/// Input base
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  background: $bg-secondary;
+  border: 1px solid $border-color;
+  font-size: $font-size-base;
+  transition: border-color $transition-base;
+
+  &:focus {
+    border-color: $primary-color;
+    outline: none;
+  }
+}
+
+// ==================== Animations ====================
+
+/// Fade in animation
+@mixin fade-in($duration: 0.3s) {
+  animation: fadeIn $duration ease;
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/// Slide up animation
+@mixin slide-up($duration: 0.3s) {
+  animation: slideUp $duration ease;
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+}
+
+/// Scale animation
+@mixin scale-in($duration: 0.2s) {
+  animation: scaleIn $duration ease;
+  @keyframes scaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
+// ==================== Scrollbar ====================
+
+/// Hide scrollbar
+@mixin hide-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  scrollbar-width: none;
+  scrollbar-height: none;
+}
+
+// ==================== Size Variants ====================
+
+/// Size small
+@mixin size-sm {
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-sm;
+  border-radius: $radius-sm;
+}
+
+/// Size medium (default)
+@mixin size-md {
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-base;
+  border-radius: $radius-md;
+}
+
+/// Size large
+@mixin size-lg {
+  padding: $spacing-lg $spacing-xl;
+  font-size: $font-size-lg;
+  border-radius: $radius-lg;
+}

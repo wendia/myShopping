@@ -1,0 +1,92 @@
+// 变量
+$primary-color: #007AFF;
+$text-primary: #1d1d1f;
+$text-secondary: #86868b;
+$text-tertiary: #aeaeb2;
+$glass-bg: rgba(255, 255, 255, 0.72);
+$glass-blur: blur(20px);
+$glass-border: rgba(255, 255, 255, 0.3);
+$radius-md: 12px;
+$radius-lg: 16px;
+
+.filter-panel {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border-radius: $radius-lg;
+  border: 1px solid $glass-border;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__clear {
+    padding: 4px 12px;
+  }
+
+  &__clear-text {
+    font-size: 24px;
+    color: $primary-color;
+  }
+
+  &__arrow {
+    font-size: 20px;
+    color: $text-tertiary;
+    transition: transform 0.2s ease;
+
+    &--up {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  &__option {
+    padding: 12px 24px;
+    border-radius: $radius-md;
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &--selected {
+      background: rgba($primary-color, 0.1);
+      border-color: $primary-color;
+
+      .filter-panel__option-text {
+        color: $primary-color;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__option-text {
+    font-size: 26px;
+    color: $text-secondary;
+  }
+}

@@ -1,0 +1,99 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-modal;
+  @include flex-center;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &__mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    @include fade-in(0.2s);
+  }
+
+  &__content {
+    position: relative;
+    background: $bg-secondary;
+    border-radius: $radius-xl $radius-xl 0 0;
+    max-height: 80vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    @include slide-up(0.3s);
+  }
+
+  &__header {
+    @include flex-between;
+    padding: $spacing-lg $spacing-xl;
+    border-bottom: 1px solid $border-color-light;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+  }
+
+  &__close {
+    font-size: 48px;
+    color: $text-tertiary;
+    line-height: 1;
+    cursor: pointer;
+
+    &:active {
+      opacity: 0.6;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: $spacing-lg $spacing-xl;
+  }
+
+  &__footer {
+    display: flex;
+    gap: $spacing-md;
+    padding: $spacing-lg $spacing-xl;
+    border-top: 1px solid $border-color-light;
+    background: $bg-primary;
+  }
+
+  &__btn {
+    flex: 1;
+    @include button-base;
+    padding: $spacing-md $spacing-lg;
+
+    &--default {
+      background: $bg-tertiary;
+      color: $text-primary;
+    }
+
+    &--primary {
+      background: $primary-color;
+      color: $text-white;
+    }
+
+    &--danger {
+      background: $danger-color;
+      color: $text-white;
+    }
+  }
+
+  &__btn-text {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+  }
+}

@@ -1,0 +1,166 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  background: $bg-secondary;
+  transition: all $transition-base;
+
+  &--default {
+    background: $bg-secondary;
+  }
+
+  &--primary {
+    background: $primary-color;
+
+    .stat-card__label,
+    .stat-card__sub-text {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-card__value {
+      color: $text-white;
+    }
+  }
+
+  &--success {
+    background: $success-color;
+
+    .stat-card__label,
+    .stat-card__sub-text {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-card__value {
+      color: $text-white;
+    }
+  }
+
+  &--warning {
+    background: $warning-color;
+
+    .stat-card__label,
+    .stat-card__sub-text {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-card__value {
+      color: $text-white;
+    }
+  }
+
+  &--danger {
+    background: $danger-color;
+
+    .stat-card__label,
+    .stat-card__sub-text {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-card__value {
+      color: $text-white;
+    }
+  }
+
+  &--gradient {
+    background: $gradient-primary;
+    color: $text-white;
+
+    .stat-card__label,
+    .stat-card__sub-text {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-card__value {
+      color: $text-white;
+    }
+  }
+
+  // Size variants
+  &--small {
+    padding: $spacing-md;
+
+    .stat-card__label {
+      font-size: $font-size-sm;
+    }
+
+    .stat-card__value {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &--medium {
+    padding: $spacing-lg;
+
+    .stat-card__value {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &--large {
+    padding: $spacing-xl;
+
+    .stat-card__value {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__icon {
+    font-size: 40px;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__value {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+  }
+
+  &__sub-text {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin-top: $spacing-xs;
+  }
+
+  &__wrapper {
+    &--gradient {
+      background: transparent;
+    }
+  }
+}
+
+.stat-card-group {
+  display: flex;
+  gap: $spacing-md;
+
+  &--stack {
+    flex-direction: column;
+  }
+
+  &--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    .stat-card {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &--grid {
+    flex-wrap: wrap;
+
+    .stat-card {
+      flex: 0 0 calc(50% - #{$spacing-md} / 2);
+    }
+  }
+}

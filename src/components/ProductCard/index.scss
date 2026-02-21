@@ -1,0 +1,257 @@
+// 变量
+$primary-color: #007AFF;
+$success-color: #34C759;
+$warning-color: #FF9500;
+$danger-color: #FF3B30;
+$text-primary: #1d1d1f;
+$text-secondary: #86868b;
+$text-tertiary: #aeaeb2;
+$bg-primary: #f5f5f7;
+$glass-bg: rgba(255, 255, 255, 0.72);
+$glass-blur: blur(20px);
+$glass-border: rgba(255, 255, 255, 0.3);
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+$radius-md: 12px;
+$radius-lg: 16px;
+
+.product-card {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border-radius: $radius-lg;
+  border: 1px solid $glass-border;
+  box-shadow: $shadow-sm;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  &--off {
+    opacity: 0.6;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  &__emoji {
+    font-size: 48px;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: $radius-md;
+  }
+
+  &__badge {
+    font-size: 20px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 500;
+
+    &--warning {
+      background: rgba($warning-color, 0.15);
+      color: $warning-color;
+    }
+
+    &--danger {
+      background: rgba($danger-color, 0.15);
+      color: $danger-color;
+    }
+
+    &--secondary {
+      background: rgba($text-tertiary, 0.15);
+      color: $text-tertiary;
+    }
+  }
+
+  &__body {
+    margin-bottom: 16px;
+  }
+
+  &__name {
+    font-size: 30px;
+    font-weight: 600;
+    color: $text-primary;
+    display: block;
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__desc {
+    font-size: 24px;
+    color: $text-secondary;
+    display: block;
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__owner {
+    font-size: 22px;
+    color: $text-tertiary;
+    display: block;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__price-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__price {
+    font-size: 34px;
+    font-weight: 700;
+    color: $primary-color;
+  }
+
+  &__stock {
+    font-size: 22px;
+    color: $text-tertiary;
+    margin-top: 4px;
+  }
+
+  &__btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $primary-color;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    &--disabled {
+      background: $text-tertiary;
+      font-size: 22px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__action-btn {
+    font-size: 24px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba($primary-color, 0.1);
+    color: $primary-color;
+    font-weight: 500;
+
+    &:active {
+      opacity: 0.8;
+    }
+
+    &--danger {
+      background: rgba($danger-color, 0.1);
+      color: $danger-color;
+    }
+
+    &--success {
+      background: rgba($success-color, 0.1);
+      color: $success-color;
+    }
+
+  }
+
+  &__stepper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__stepper-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &--minus {
+      background: rgba(0, 0, 0, 0.06);
+
+      &:active {
+        background: rgba(0, 0, 0, 0.12);
+      }
+    }
+
+    &--plus {
+      background: $primary-color;
+
+      &:active {
+        opacity: 0.8;
+        transform: scale(0.9);
+      }
+
+      &--disabled {
+        background: #c7c7cc;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  &__stepper-icon {
+    font-size: 36px;
+    font-weight: 300;
+    color: #1d1d1f;
+
+    .product-card__stepper-btn--plus & {
+      color: #fff;
+    }
+  }
+
+  &__stepper-value {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-primary;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  &__tag {
+    font-size: 20px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: rgba($primary-color, 0.08);
+    color: $primary-color;
+  }
+
+}

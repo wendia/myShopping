@@ -1,0 +1,26 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.order-page {
+  min-height: 100vh;
+  background: $bg-primary;
+  display: flex;
+  flex-direction: column;
+
+  &__content {
+    flex: 1;
+    height: calc(100vh - 200px);
+    @include hide-scrollbar;
+  }
+
+  &__list {
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__bottom-padding {
+    height: 160px;
+  }
+}

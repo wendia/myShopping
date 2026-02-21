@@ -1,0 +1,63 @@
+// 变量
+$glass-bg: rgba(255, 255, 255, 0.72);
+$glass-blur: blur(20px);
+$glass-border: rgba(255, 255, 255, 0.3);
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+$radius-lg: 16px;
+$radius-xl: 24px;
+
+.glass-card {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border-radius: $radius-lg;
+  border: 1px solid $glass-border;
+  overflow: hidden;
+  transition: all 0.2s ease;
+
+  // 内边距变体
+  &--padding-none {
+    padding: 0;
+  }
+
+  &--padding-sm {
+    padding: 12px;
+  }
+
+  &--padding-md {
+    padding: 20px;
+  }
+
+  &--padding-lg {
+    padding: 32px;
+  }
+
+  // 阴影变体
+  &--shadow-none {
+    box-shadow: none;
+  }
+
+  &--shadow-sm {
+    box-shadow: $shadow-sm;
+  }
+
+  &--shadow-md {
+    box-shadow: $shadow-md;
+  }
+
+  &--shadow-lg {
+    box-shadow: $shadow-lg;
+  }
+
+  // 悬停效果
+  &--hoverable {
+    cursor: pointer;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+  }
+}

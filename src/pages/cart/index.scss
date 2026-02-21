@@ -1,0 +1,271 @@
+// 变量
+$primary-color: #007AFF;
+$success-color: #34C759;
+$text-primary: #1d1d1f;
+$text-secondary: #86868b;
+$text-tertiary: #aeaeb2;
+$bg-primary: #f5f5f7;
+$radius-lg: 16px;
+$radius-xl: 24px;
+
+.cart-page {
+  min-height: 100vh;
+  background: $bg-primary;
+  padding-bottom: 300px; // Extra space for footer + navbar
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px;
+  }
+
+  &__empty-icon {
+    font-size: 100px;
+    margin-bottom: 24px;
+  }
+
+  &__empty-text {
+    font-size: 28px;
+    color: $text-tertiary;
+    margin-bottom: 24px;
+  }
+
+  &__empty-btn {
+    padding: 16px 32px;
+    background: $primary-color;
+    border-radius: $radius-lg;
+  }
+
+  &__empty-btn-text {
+    font-size: 28px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  &__list {
+    padding: 16px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__clear {
+    font-size: 26px;
+    color: $primary-color;
+  }
+
+  &__item {
+    margin-bottom: 16px;
+  }
+
+  &__item-content {
+    display: flex;
+    align-items: center;
+  }
+
+  &__item-emoji {
+    font-size: 48px;
+    margin-right: 16px;
+  }
+
+  &__item-info {
+    flex: 1;
+  }
+
+  &__item-name {
+    font-size: 28px;
+    font-weight: 500;
+    color: $text-primary;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  &__item-price {
+    font-size: 24px;
+    color: $text-secondary;
+  }
+
+  &__item-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__qty-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $bg-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    &--disabled {
+      opacity: 0.5;
+    }
+  }
+
+  &__qty-icon {
+    font-size: 32px;
+    color: $primary-color;
+    font-weight: 300;
+  }
+
+  &__qty-num {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-primary;
+    min-width: 48px;
+    text-align: center;
+  }
+
+  &__item-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  &__item-subtotal-label {
+    font-size: 24px;
+    color: $text-secondary;
+    margin-right: 12px;
+  }
+
+  &__item-subtotal-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: $primary-color;
+  }
+
+  &__payment {
+    padding: 16px;
+    padding-top: 0;
+  }
+
+  &__section-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: $text-primary;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  &__payment-options {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__payment-option {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: #fff;
+    border-radius: $radius-lg;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+
+    &--selected {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.05);
+    }
+  }
+
+  &__payment-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  &__payment-label {
+    font-size: 24px;
+    color: $text-secondary;
+  }
+
+  &__note {
+    padding: 16px;
+    padding-top: 0;
+  }
+
+  &__note-input {
+    width: 100%;
+    height: 88px;
+    padding: 0 24px;
+    background: #fff;
+    border-radius: $radius-lg;
+    font-size: 28px;
+    color: $text-primary;
+  }
+
+  &__footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 120px; // Above the navbar
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 998;
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__total-label {
+    font-size: 24px;
+    color: $text-secondary;
+    margin-bottom: 4px;
+  }
+
+  &__total-value {
+    font-size: 40px;
+    font-weight: 700;
+    color: $primary-color;
+  }
+
+  &__submit-btn {
+    padding: 20px 64px;
+    background: $primary-color;
+    border-radius: $radius-xl;
+    transition: all 0.2s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &--loading {
+      opacity: 0.7;
+    }
+  }
+
+  &__submit-text {
+    font-size: 32px;
+    font-weight: 600;
+    color: #fff;
+  }
+}

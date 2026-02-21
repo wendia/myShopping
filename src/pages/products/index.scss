@@ -1,0 +1,36 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.products-page {
+  min-height: 100vh;
+  background: $bg-primary;
+  padding-bottom: 120px;
+
+  &__filters {
+    padding: $spacing-md $spacing-lg;
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+    }
+  }
+
+  &__list {
+    padding: $spacing-lg;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+  }
+
+  &__footer {
+    text-align: center;
+    padding: $spacing-lg;
+  }
+
+  &__footer-text {
+    font-size: $font-size-sm;
+    color: $text-tertiary;
+  }
+}

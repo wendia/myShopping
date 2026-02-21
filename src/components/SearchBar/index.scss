@@ -1,0 +1,82 @@
+// 变量
+$primary-color: #007AFF;
+$text-primary: #1d1d1f;
+$text-secondary: #86868b;
+$text-tertiary: #aeaeb2;
+$glass-bg: rgba(255, 255, 255, 0.72);
+$glass-blur: blur(20px);
+$glass-border: rgba(255, 255, 255, 0.3);
+$radius-lg: 16px;
+$radius-xl: 24px;
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+
+  &--focused {
+    .search-bar__container {
+      border-color: $primary-color;
+    }
+  }
+
+  &__container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: $glass-bg;
+    backdrop-filter: $glass-blur;
+    -webkit-backdrop-filter: $glass-blur;
+    border-radius: $radius-xl;
+    border: 1px solid $glass-border;
+    padding: 0 20px;
+    height: 80px;
+    transition: border-color 0.2s ease;
+  }
+
+  &__icon {
+    margin-right: 12px;
+  }
+
+  &__icon-text {
+    font-size: 32px;
+  }
+
+  &__input {
+    flex: 1;
+    font-size: 28px;
+    color: $text-primary;
+    height: 100%;
+  }
+
+  &__placeholder {
+    color: $text-tertiary;
+  }
+
+  &__clear {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__clear-icon {
+    font-size: 28px;
+    color: $text-tertiary;
+    font-weight: 300;
+  }
+
+  &__cancel {
+    padding: 0 8px;
+  }
+
+  &__cancel-text {
+    font-size: 28px;
+    color: $primary-color;
+    font-weight: 500;
+  }
+}
